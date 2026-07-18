@@ -1,0 +1,46 @@
+{
+  "name": "davinci-resolve",
+  "version": "0.1.0+codex.20260718214022",
+  "description": "Translate plain-English creative direction into precise, verified DaVinci Resolve Studio edits.",
+  "author": {
+    "name": "Rohith Reddy",
+    "url": "https://github.com/rohithreddy1095"
+  },
+  "homepage": "https://github.com/rohithreddy1095/edit-by-feel#readme",
+  "repository": "https://github.com/rohithreddy1095/edit-by-feel",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "davinci-resolve",
+    "davinci-resolve-studio",
+    "video-editing",
+    "computer-use",
+    "mcp",
+    "drone-footage",
+    "color-grading",
+    "macos"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Edit by Feel for DaVinci Resolve",
+    "shortDescription": "Plain-English, verified editing in Resolve Studio",
+    "longDescription": "Translate creative direction into precise, reversible DaVinci Resolve Studio 21 timeline, colour, audio, Fusion, caption, and delivery operations using native scripting and guarded computer control for API gaps.",
+    "developerName": "Rohith Reddy",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Inspect my open Resolve project and explain the current cut",
+      "Duplicate this timeline and tighten the edit with verified changes",
+      "Apply a repeatable grade and prepare a checked export"
+    ],
+    "brandColor": "#4F63D9",
+    "websiteURL": "https://github.com/rohithreddy1095/edit-by-feel",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

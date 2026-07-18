@@ -1,0 +1,54 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+
+# Local secrets and identity
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Build and runtime output
+build/
+dist/
+*.egg-info/
+*.log
+*.tmp
+
+# Local tooling state (keep the public marketplace manifest)
+.codex/
+.agents/*
+!.agents/plugins/
+.agents/plugins/*
+!.agents/plugins/marketplace.json
+.idea/
+.vscode/
+
+# Private Resolve projects, media, and generated output
+*.drp
+*.dra/
+*.drt
+CacheClip/
+ProxyMedia/
+OptimizedMedia/
+media/
+footage/
+renders/
+exports/
+screenshots/
+local/

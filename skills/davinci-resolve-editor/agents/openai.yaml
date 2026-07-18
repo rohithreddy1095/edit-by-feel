@@ -1,0 +1,5 @@
+interface:
+  display_name: "Edit by Feel"
+  short_description: "Plain-English, verified Resolve Studio editing"
+  default_prompt: "Use $davinci-resolve-editor to inspect my open project, make precise verified edits, and preserve a safety copy."
+  brand_color: "#4F63D9"

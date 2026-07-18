@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Video editor timeline icon">
+  <rect width="64" height="64" rx="15" fill="#11162B"/>
+  <path d="M16 16h32a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4Z" fill="none" stroke="#9DA8FF" stroke-width="3"/>
+  <path d="m27 24 14 8-14 8Z" fill="#FFFFFF"/>
+  <path d="M20 51v-6m24 6v-6M20 13v6m24-6v6" stroke="#F05F8B" stroke-width="3" stroke-linecap="round"/>
+</svg>
