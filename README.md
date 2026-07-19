@@ -9,7 +9,6 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![DaVinci Resolve Studio 21](https://img.shields.io/badge/Resolve%20Studio-21-23304A)](#requirements)
 [![macOS](https://img.shields.io/badge/guarded%20UI-macOS-111111)](#supported-platforms)
-[![Tests](https://github.com/rohithreddy1095/edit-by-feel/actions/workflows/test.yml/badge.svg)](https://github.com/rohithreddy1095/edit-by-feel/actions/workflows/test.yml)
 
 Edit by Feel is a Codex plugin that translates creative direction such as
 “let this valley breathe,” “match these two skies,” or “make this feel like one
@@ -189,9 +188,9 @@ This marker test requires no sample media. Equality of the final and baseline
 hashes proves restoration of the timeline state covered by the fingerprint:
 project/timeline identity, tracks, items, item properties, Fusion comp names,
 flags, and markers. Resolve dirty state, undo history, selection, playhead, and
-autosave state are outside that fingerprint. The offline marker round-trip
-contract check runs in CI; the narrated live demo will be linked here before
-the final Devpost submission.
+autosave state are outside that fingerprint. A dedicated offline marker
+round-trip contract check is included below; the narrated live demo will be
+linked here before the final Devpost submission.
 
 The live read-only terminal smoke check activates and captures only the Resolve
 window; it does not edit the project:
