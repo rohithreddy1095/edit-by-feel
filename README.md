@@ -12,16 +12,56 @@
 
 Edit by Feel is a Codex plugin that translates creative direction such as
 “let this valley breathe,” “match these two skies,” or “make this feel like one
-continuous flight” into bounded, reversible operations in a real Resolve
-project. Codex running GPT-5.6 Sol reasons about the intent; the plugin uses
-Resolve's native scripting interface first and guarded computer control only
-where the published API has a genuine gap.
+continuous flight” into bounded, verified, safety-copy-first operations in a
+real Resolve project. Codex running GPT-5.6 Sol reasons about the intent; the
+plugin uses Resolve's native scripting interface first and guarded computer
+control only where the published API has a genuine gap.
 
 The human remains the director. Measurements nominate; playback and taste
 decide.
 
 > Built for the OpenAI Build Week Developer Tools track. The first proof was a
 > 64.064-second drone film made from footage captured in Phyang, Ladakh.
+
+## Build Week evidence
+
+Before Build Week, the experiment exposed only two operations: a Resolve
+connection check and unrestricted Python execution against Resolve. That was
+enough to prove external control, but not safe enough to be a product.
+
+During Build Week, Codex running GPT-5.6 Sol helped rebuild that experiment into
+this distributable plugin:
+
+- **20 named tools with closed schemas** replaced arbitrary Python execution.
+- Stable project, timeline, and item IDs—plus explicit track type/index—replaced
+  inferred UI state.
+- Snapshot hashes and explicit confirmations were added around consequential
+  mutations.
+- Native Resolve scripting became the default path; one-shot guarded computer
+  control was restricted to documented API gaps.
+- The safety and MCP protocol suite grew to **44 tests**.
+- The same workflow was exercised on a real 64.064-second Phyang film, where
+  unsuccessful transition and retiming ideas were rolled back instead of being
+  hidden in the final result.
+
+The required core Codex task (`/feedback` Session ID) is supplied directly in
+the Devpost submission rather than published in the repository.
+
+### Where Codex accelerated the work
+
+- **API discovery:** mapped Resolve Studio 21's native scripting surface and
+  separated stable operations from genuine UI-only gaps.
+- **Safety design:** turned a broad prototype into narrow schemas, stable-ID
+  lookups, stale-state guards, and explicit destructive confirmations.
+- **Footage reasoning:** combined telemetry, motion, colour, temporal, and seam
+  analysis to nominate shots and diagnose viewer discomfort.
+- **Editorial iteration:** translated subjective feedback such as “let the
+  valley breathe” into isolated, reversible experiments inside Resolve.
+- **Verification:** checked post-state through structured snapshots and tested
+  the protocol, rather than treating a click or truthy API return as success.
+
+The key product decision remained human: measurements narrow the search;
+playback and taste approve the edit.
 
 ## Why this is different
 
@@ -110,27 +150,47 @@ Default Resolve scripting paths used on macOS are documented in
 must point only to a trusted Blackmagic installation because Python modules and
 native libraries at those paths execute locally.
 
-## Five-minute judge test
+## 90-second snapshot-restoring judge test
 
 1. Open Resolve Studio 21 and a disposable project with a timeline.
 2. Install the plugin and start a new Codex task.
 3. Paste this prompt:
 
    ```text
-   Use $davinci-resolve-editor to call resolve_status and inspect my open
-   project. Save it, duplicate the current timeline as JUDGE_SAFETY_COPY,
-   make the copy current, add a marker at the playhead, and verify every
-   change. Do not alter source media or render.
+   Use $davinci-resolve-editor and native scripting only. Inspect my open
+   project and record the baseline snapshot hash. Without changing any clip,
+   add one blue timeline marker at the start named "Codex verified" using the
+   idempotency key "edit-by-feel:judge:marker-v1". Repeat the identical add and
+   prove that only one marker exists. Stop before deletion and ask me to
+   confirm cleanup.
    ```
 
-4. Confirm the evidence Codex returns:
+4. After Codex shows the marker and asks, reply:
+
+   ```text
+   Delete only the marker with idempotency key
+   "edit-by-feel:judge:marker-v1". I confirm this deletion. Verify that the
+   final snapshot hash exactly equals the baseline hash.
+   ```
+
+5. Confirm the evidence Codex returns:
 
    - `native.connected` is `true`.
-   - The first snapshot contains stable project, timeline, and item IDs plus a
-     snapshot hash.
-   - `JUDGE_SAFETY_COPY` becomes the current timeline.
-   - A fresh snapshot contains the new marker.
-   - The original timeline remains unchanged.
+   - The first snapshot contains stable project and timeline IDs, any item IDs
+     present, explicit track coordinates, and a snapshot hash.
+   - Repeating the marker add reports `idempotent: true` and creates no
+     duplicate.
+   - Deletion targets only the marker with the supplied idempotency key and
+     uses explicit confirmation.
+   - The final snapshot hash exactly equals the baseline hash.
+
+This marker test requires no sample media. Equality of the final and baseline
+hashes proves restoration of the timeline state covered by the fingerprint:
+project/timeline identity, tracks, items, item properties, Fusion comp names,
+flags, and markers. Resolve dirty state, undo history, selection, playhead, and
+autosave state are outside that fingerprint. A dedicated offline marker
+round-trip contract check is included below; the narrated live demo will be
+linked here before the final Devpost submission.
 
 The live read-only terminal smoke check activates and captures only the Resolve
 window; it does not edit the project:
@@ -183,10 +243,12 @@ emulated by deleting and re-appending clips.
 ```bash
 python3 -m py_compile mcp/server.py scripts/smoke_test.py tests/test_server.py
 python3 -m unittest discover -s tests -v
+python3 scripts/marker_roundtrip_test.py
 ```
 
-The repository contains 44 schema, safety, and MCP protocol tests. The release
-was verified with the commands above on macOS before publication.
+The repository contains 44 schema, safety, and MCP protocol unit tests plus a
+dedicated offline marker add/idempotency/delete/hash-restoration contract check.
+The release was verified with the commands above on macOS before publication.
 
 Plugin authors with the bundled `plugin-creator` skill can additionally run:
 
@@ -204,6 +266,7 @@ mcp/server.py                    Dependency-free bounded MCP server
 mcp/resolve_ui_input.swift       Fixed click/drag helper for guarded UI
 skills/                          Editorial workflow and Resolve control policy
 scripts/smoke_test.py            Live read-only Resolve smoke check
+scripts/marker_roundtrip_test.py Offline judge-flow contract check
 tests/test_server.py             Safety and protocol tests
 ```
 
